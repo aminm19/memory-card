@@ -10,15 +10,26 @@ function App() {
   const [status, setStatus] = useState('Pick a Pokémon')
   const [isGameOver, setIsGameOver] = useState(false)
 
-  // Placeholder cards for skeleton
-  const placeholderCards = [
-    { id: 1, name: 'Card 1', sprite: null },
-    { id: 2, name: 'Card 2', sprite: null },
-    { id: 3, name: 'Card 3', sprite: null },
-    { id: 4, name: 'Card 4', sprite: null },
-    { id: 5, name: 'Card 5', sprite: null },
-    { id: 6, name: 'Card 6', sprite: null },
-  ]
+  // Placeholder cards based on level
+  const getCardCount = () => {
+    switch (level) {
+      case 'easy':
+        return 5
+      case 'medium':
+        return 10
+      case 'hard':
+        return 15
+      default:
+        return 5
+    }
+  }
+
+  const cardCount = getCardCount()
+  const placeholderCards = Array.from({ length: cardCount }, (_, i) => ({
+    id: i + 1,
+    name: `Card ${i + 1}`,
+    sprite: null,
+  }))
 
   const handleLevelChange = (newLevel) => {
     setLevel(newLevel)
@@ -60,19 +71,19 @@ function App() {
             className={`level-btn ${level === 'easy' ? 'active' : ''}`}
             onClick={() => handleLevelChange('easy')}
           >
-            Easy (5)
+            Easy (5 cards)
           </button>
           <button
             className={`level-btn ${level === 'medium' ? 'active' : ''}`}
             onClick={() => handleLevelChange('medium')}
           >
-            Medium (10)
+            Medium (10 cards)
           </button>
           <button
             className={`level-btn ${level === 'hard' ? 'active' : ''}`}
             onClick={() => handleLevelChange('hard')}
           >
-            Hard (15)
+            Hard (15 cards)
           </button>
         </div>
       </section>
