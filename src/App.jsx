@@ -57,39 +57,29 @@ function App() {
   return (
     <div className="app">
       <header className="header">
+        <label className="difficulty-select-wrapper">
+          Difficulty
+          <select
+            className="difficulty-select"
+            value={level}
+            onChange={(e) => handleLevelChange(e.target.value)}
+            aria-label="Select difficulty"
+          >
+            <option value="easy">Easy (5 cards)</option>
+            <option value="medium">Medium (10 cards)</option>
+            <option value="hard">Hard (15 cards)</option>
+          </select>
+        </label>
         <h1>Pokémon Memory Game</h1>
       </header>
 
-      <section className="controls">
-        <div className="level-selector">
-          <button
-            className={`level-btn ${level === 'easy' ? 'active' : ''}`}
-            onClick={() => handleLevelChange('easy')}
-          >
-            Easy (5 cards)
-          </button>
-          <button
-            className={`level-btn ${level === 'medium' ? 'active' : ''}`}
-            onClick={() => handleLevelChange('medium')}
-          >
-            Medium (10 cards)
-          </button>
-          <button
-            className={`level-btn ${level === 'hard' ? 'active' : ''}`}
-            onClick={() => handleLevelChange('hard')}
-          >
-            Hard (15 cards)
-          </button>
-        </div>
-      </section>
-
       <section className="scoreboard">
         <div className="score-item">
-          <span className="score-label">Current Score:</span>
+          <span className="score-label">Current score</span>
           <span className="score-value">{score}</span>
         </div>
         <div className="score-item">
-          <span className="score-label">Best Score:</span>
+          <span className="score-label">Best score</span>
           <span className="score-value">{bestScore}</span>
         </div>
       </section>
