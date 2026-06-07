@@ -6,7 +6,11 @@
   width: 100%;
   min-height: 100vh;
   padding: 2rem;
-  background: linear-gradient(135deg, #d32f2f 0%, #ff6f00 100%);
+  background-color: #d32f2f;
+  background-image: url('./assets/pokemonBackground.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   overflow-y: auto;
 }
 
@@ -115,9 +119,9 @@
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1rem;
   padding: 2rem;
-  background-color: rgba(255, 255, 255, 0.05);
+  background-color: rgba(255, 255, 255, 0.08);
   border-radius: 12px;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(2px);
   width: 100%;
   max-width: 1000px;
 }

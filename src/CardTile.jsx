@@ -9,17 +9,16 @@ function CardTile({ card, onClick, isSelected }) {
     >
       <div className="card-inner">
         {card.sprite ? (
-          <>
-            <div className="card-sprite">
-              <img src={card.sprite} alt={card.name} />
-            </div>
-            <div className="card-name">{card.name}</div>
-          </>
+          <div className="card-sprite">
+            <img src={card.sprite} alt={card.name} />
+          </div>
         ) : (
           <div className="card-placeholder">
             <span className="placeholder-text">{card.name}</span>
           </div>
         )}
+
+        <div className="card-name">{card.name}</div>
       </div>
     </button>
   )
