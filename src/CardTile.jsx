@@ -8,13 +8,13 @@ function CardTile({ card, onClick, isSelected }) {
       aria-label={`Pokémon card: ${card.name}`}
     >
       <div className="card-inner">
-        <div className="card-front">
-          <span className="card-icon">?</span>
-        </div>
         {card.sprite ? (
-          <div className="card-sprite">
-            <img src={card.sprite} alt={card.name} />
-          </div>
+          <>
+            <div className="card-sprite">
+              <img src={card.sprite} alt={card.name} />
+            </div>
+            <div className="card-name">{card.name}</div>
+          </>
         ) : (
           <div className="card-placeholder">
             <span className="placeholder-text">{card.name}</span>

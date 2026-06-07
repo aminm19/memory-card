@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import CardTile from './CardTile'
+import usePokemonCards from './usePokemonCards'
 
 function App() {
   const [level, setLevel] = useState('easy')
@@ -10,26 +11,7 @@ function App() {
   const [status, setStatus] = useState('Pick a Pokémon')
   const [isGameOver, setIsGameOver] = useState(false)
 
-  // Placeholder cards based on level
-  const getCardCount = () => {
-    switch (level) {
-      case 'easy':
-        return 5
-      case 'medium':
-        return 10
-      case 'hard':
-        return 15
-      default:
-        return 5
-    }
-  }
-
-  const cardCount = getCardCount()
-  const placeholderCards = Array.from({ length: cardCount }, (_, i) => ({
-    id: i + 1,
-    name: `Card ${i + 1}`,
-    sprite: null,
-  }))
+  const { cards, loading, error, reshuffle } = usePokemonCards(level)
 
   const handleLevelChange = (newLevel) => {
     setLevel(newLevel)
@@ -37,18 +19,31 @@ function App() {
   }
 
   const handleCardClick = (cardId) => {
+    if (isGameOver || loading) {
+      return
+    }
+
     if (selectedIds.has(cardId)) {
       setStatus('Oops! You already picked that one.')
       setIsGameOver(true)
-      if (score > bestScore) {
-        setBestScore(score)
-      }
+      setBestScore((prevBest) => Math.max(prevBest, score))
+      return
+    }
+
+    const newSelected = new Set(selectedIds)
+    newSelected.add(cardId)
+    const nextScore = score + 1
+
+    setSelectedIds(newSelected)
+    setScore(nextScore)
+
+    if (nextScore === cards.length) {
+      setStatus('You won! Great memory.')
+      setIsGameOver(true)
+      setBestScore((prevBest) => Math.max(prevBest, nextScore))
     } else {
-      const newSelected = new Set(selectedIds)
-      newSelected.add(cardId)
-      setSelectedIds(newSelected)
-      setScore(score + 1)
       setStatus('Nice! Keep going.')
+      reshuffle()
     }
   }
 
@@ -103,18 +98,23 @@ function App() {
         <p>{status}</p>
       </section>
 
-      <section className="game-board">
-        <div className="card-grid">
-          {placeholderCards.map((card) => (
-            <CardTile
-              key={card.id}
-              card={card}
-              onClick={() => handleCardClick(card.id)}
-              isSelected={selectedIds.has(card.id)}
-            />
-          ))}
-        </div>
-      </section>
+      {loading && <div className="loading">Loading Pokémon...</div>}
+      {error && <div className="error">Error: {error}</div>}
+
+      {!loading && !error && (
+        <section className="game-board">
+          <div className="card-grid">
+            {cards.map((card) => (
+              <CardTile
+                key={card.id}
+                card={card}
+                onClick={() => handleCardClick(card.id)}
+                isSelected={selectedIds.has(card.id)}
+              />
+            ))}
+          </div>
+        </section>
+      )}
 
       {isGameOver && (
         <section className="game-over">
