@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import './App.css'
 import CardTile from './CardTile'
 import usePokemonCards from './usePokemonCards'
@@ -10,6 +10,8 @@ function App() {
   const [selectedIds, setSelectedIds] = useState(new Set())
   const [status, setStatus] = useState('Pick a Pokémon')
   const [isGameOver, setIsGameOver] = useState(false)
+  const [animationStage, setAnimationStage] = useState('idle')
+  const animationTimeoutRef = useRef(null)
 
   const { cards, loading, error, reshuffle, refetchCards } = usePokemonCards(level)
 
@@ -18,8 +20,17 @@ function App() {
     resetGame()
   }
 
+  const isAnimating = animationStage !== 'idle'
+
+  const clearAnimationTimeout = () => {
+    if (animationTimeoutRef.current) {
+      clearTimeout(animationTimeoutRef.current)
+      animationTimeoutRef.current = null
+    }
+  }
+
   const handleCardClick = (cardId) => {
-    if (isGameOver || loading) {
+    if (isGameOver || loading || isAnimating) {
       return
     }
 
@@ -41,17 +52,35 @@ function App() {
       setStatus('You won! Great memory.')
       setIsGameOver(true)
       setBestScore((prevBest) => Math.max(prevBest, nextScore))
-    } else {
-      setStatus('Nice! Keep going.')
-      reshuffle()
+      return
     }
+
+    setStatus('Nice! Keep going.')
+    setAnimationStage('toPokeball')
+
+    animationTimeoutRef.current = window.setTimeout(() => {
+      reshuffle()
+      setAnimationStage('fromPokeball')
+      animationTimeoutRef.current = window.setTimeout(() => {
+        setAnimationStage('idle')
+        animationTimeoutRef.current = null
+      }, 400)
+    }, 600)
   }
 
+  useEffect(() => {
+    return () => {
+      clearAnimationTimeout()
+    }
+  }, [])
+
   const resetGame = () => {
+    clearAnimationTimeout()
     setScore(0)
     setSelectedIds(new Set())
     setStatus('Pick a Pokémon')
     setIsGameOver(false)
+    setAnimationStage('idle')
     refetchCards()
   }
 
@@ -95,13 +124,23 @@ function App() {
       {!loading && !error && (
         <section className="game-board">
           <div className="card-grid">
-            {cards.map((card) => (
-              <CardTile
-                key={card.id}
-                card={card}
-                onClick={() => handleCardClick(card.id)}
-              />
-            ))}
+            {cards.map((card) => {
+              const animationClass =
+                animationStage === 'toPokeball'
+                  ? 'to-pokeball'
+                  : animationStage === 'fromPokeball'
+                  ? 'from-pokeball'
+                  : ''
+
+              return (
+                <CardTile
+                  key={card.id}
+                  card={card}
+                  onClick={() => handleCardClick(card.id)}
+                  animationClass={animationClass}
+                />
+              )
+            })}
           </div>
         </section>
       )}

@@ -15,16 +15,75 @@
   font-weight: 600;
   font-size: 2rem;
   background-color: transparent;
-  /* background-color: rgba(0, 0, 0, 0.0);
-  backdrop-filter: blur(8px); */
   overflow: hidden;
   box-sizing: border-box;
   outline: none;
+  position: relative;
 }
 
 .card-tile:hover {
   background-color: rgba(0, 0, 0, 0.3);
   transform: translateY(-2px);
+}
+
+.pokeball-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 0.75rem;
+  box-sizing: border-box;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.card-tile.to-pokeball,
+.card-tile.from-pokeball {
+  border: none;
+  pointer-events: none;
+  transition: none;
+}
+
+.card-tile.to-pokeball {
+  animation: toPokeball 300ms ease-in-out forwards;
+}
+
+.card-tile.to-pokeball:hover,
+.card-tile.from-pokeball:hover {
+  background-color: transparent;
+  transform: none;
+}
+
+.card-tile.to-pokeball .pokeball-overlay {
+  opacity: 1;
+}
+
+.card-tile.to-pokeball .card-inner {
+  opacity: 0;
+}
+
+@keyframes toPokeball {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(0.88); }
+  100% { transform: scale(1); }
+}
+
+.card-tile.from-pokeball {
+  opacity: 0;
+  animation: fromPokeball 300ms ease-out forwards;
+}
+
+@keyframes fromPokeball {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .card-tile:focus,
