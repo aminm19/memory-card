@@ -35,28 +35,46 @@
   flex-direction: column;
   gap: 0.5rem;
   font-family: 'Press Start 2P', monospace;
-  color: white;
+  color: black;
   font-size: 0.8rem;
   text-transform: uppercase;
 }
 
 .difficulty-select {
-  appearance: none;
+  appearance: base-select;
   padding: 0.85rem 1rem;
   min-width: 180px;
   border: 2px solid rgba(255, 255, 255, 0.8);
   border-radius: 10px;
-  background-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(14, 14, 14, 0.326);
   color: white;
   font-family: 'Press Start 2P', monospace;
   font-size: 0.95rem;
   cursor: pointer;
 }
 
+.difficulty-select::picker(select) {
+  appearance: base-select;
+}
+
 .difficulty-select:hover,
 .difficulty-select:focus {
-  background-color: rgba(255, 255, 255, 0.22);
+  background-color: rgba(68, 68, 68, 0.299);
   outline: none;
+}
+
+.difficulty-select option {
+  background-color: rgba(50, 50, 50, 0.95);
+  color: white;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.95rem;
+  padding: 0.5rem;
+}
+
+.difficulty-select option:hover,
+.difficulty-select option:checked {
+  background-color: rgba(100, 100, 100, 0.95);
+  color: white;
 }
 
 .scoreboard {
