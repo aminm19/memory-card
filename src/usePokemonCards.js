@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 
 const shuffle = (array) => {
   const newArray = [...array]
@@ -14,48 +14,52 @@ const usePokemonCards = (level) => {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
 
-  useEffect(() => {
-    const fetchPokemonCards = async () => {
-      setLoading(true)
-      setError(null)
+  const fetchPokemonCards = useCallback(async () => {
+    setLoading(true)
+    setError(null)
 
-      const cardCount = level === 'easy' ? 5 : level === 'medium' ? 10 : 15
+    const cardCount = level === 'easy' ? 5 : level === 'medium' ? 10 : 15
 
-      try {
-        const randomIds = new Set()
-        while (randomIds.size < cardCount) {
-          randomIds.add(Math.floor(Math.random() * 898) + 1)
-        }
-
-        const pokemonPromises = Array.from(randomIds).map((id) =>
-          fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then((res) => res.json())
-        )
-
-        const pokemonData = await Promise.all(pokemonPromises)
-
-        const cardsData = pokemonData.map((poke) => ({
-          id: poke.id,
-          name: poke.name,
-          sprite: poke.sprites.front_default,
-        }))
-
-        setCards(shuffle(cardsData))
-      } catch (err) {
-        setError(err.message)
-        console.error('Error fetching Pokemon:', err)
-      } finally {
-        setLoading(false)
+    try {
+      const randomIds = new Set()
+      while (randomIds.size < cardCount) {
+        randomIds.add(Math.floor(Math.random() * 898) + 1)
       }
-    }
 
-    fetchPokemonCards()
+      const pokemonPromises = Array.from(randomIds).map((id) =>
+        fetch(`https://pokeapi.co/api/v2/pokemon/${id}`).then((res) => res.json())
+      )
+
+      const pokemonData = await Promise.all(pokemonPromises)
+
+      const cardsData = pokemonData.map((poke) => ({
+        id: poke.id,
+        name: poke.name,
+        sprite: poke.sprites.front_default,
+      }))
+
+      setCards(shuffle(cardsData))
+    } catch (err) {
+      setError(err.message)
+      console.error('Error fetching Pokemon:', err)
+    } finally {
+      setLoading(false)
+    }
   }, [level])
+
+  useEffect(() => {
+    fetchPokemonCards()
+  }, [fetchPokemonCards])
 
   const reshuffle = () => {
     setCards((prevCards) => shuffle(prevCards))
   }
 
-  return { cards, loading, error, reshuffle }
+  const refetchCards = () => {
+    fetchPokemonCards()
+  }
+
+  return { cards, loading, error, reshuffle, refetchCards }
 }
 
 export default usePokemonCards

@@ -11,7 +11,7 @@ function App() {
   const [status, setStatus] = useState('Pick a Pokémon')
   const [isGameOver, setIsGameOver] = useState(false)
 
-  const { cards, loading, error, reshuffle } = usePokemonCards(level)
+  const { cards, loading, error, reshuffle, refetchCards } = usePokemonCards(level)
 
   const handleLevelChange = (newLevel) => {
     setLevel(newLevel)
@@ -52,6 +52,7 @@ function App() {
     setSelectedIds(new Set())
     setStatus('Pick a Pokémon')
     setIsGameOver(false)
+    refetchCards()
   }
 
   return (
