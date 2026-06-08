@@ -1,10 +1,10 @@
 .card-tile {
   aspect-ratio: 1;
-  border: none;
+  border: 2px solid rgb(7, 7, 7);
   border-radius: 8px;
   color: white;
   cursor: pointer;
-  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.25s ease, background-color 0.25s ease;
   padding: 0.5rem;
   display: flex;
   flex-direction: column;
@@ -13,12 +13,11 @@
   font-weight: 600;
   font-size: 2rem;
   background-color: transparent;
-  border: 2px solid rgb(7, 7, 7);
   /* background-color: rgba(0, 0, 0, 0.0);
   backdrop-filter: blur(8px); */
   overflow: hidden;
   box-sizing: border-box;
-
+  outline: none;
 }
 
 .card-tile:hover {
@@ -26,9 +25,10 @@
   transform: translateY(-2px);
 }
 
-.card-tile.selected {
-  background-color: rgba(255, 255, 255, 0.22);
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+.card-tile:focus,
+.card-tile:active {
+  outline: none;
+  border: 2px solid rgb(7, 7, 7);
 }
 
 .card-inner {

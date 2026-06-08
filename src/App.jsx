@@ -99,7 +99,6 @@ function App() {
                 key={card.id}
                 card={card}
                 onClick={() => handleCardClick(card.id)}
-                isSelected={selectedIds.has(card.id)}
               />
             ))}
           </div>

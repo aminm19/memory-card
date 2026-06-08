@@ -1,9 +1,9 @@
 import './CardTile.css'
 
-function CardTile({ card, onClick, isSelected }) {
+function CardTile({ card, onClick }) {
   return (
     <button
-      className={`card-tile ${isSelected ? 'selected' : ''}`}
+      className="card-tile"
       onClick={onClick}
       aria-label={`Pokémon card: ${card.name}`}
     >
