@@ -1,7 +1,9 @@
 .card-tile {
   aspect-ratio: 1;
-  border: 2px solid rgb(7, 7, 7);
+  border: 8px solid transparent;
   border-radius: 8px;
+  border-image: url('./assets/pokeball-frame.png') 132 / 8px space;
+  border-image-width: 22px;
   color: white;
   cursor: pointer;
   transition: transform 0.25s ease, background-color 0.25s ease;
@@ -28,7 +30,6 @@
 .card-tile:focus,
 .card-tile:active {
   outline: none;
-  border: 2px solid rgb(7, 7, 7);
 }
 
 .card-inner {
@@ -39,7 +40,7 @@
   justify-content: flex-start;
   align-items: center;
   gap: 0.4rem;
-  padding: 0.3rem;
+  padding: 0.7rem;
   border-radius: 14px;
 }
 
@@ -72,7 +73,6 @@
   line-height: 1;
   word-break: break-word;
   width: 100%;
-  margin-top: 0rem;
 }
 
 .card-placeholder {
