@@ -12,6 +12,7 @@ function App() {
   const [isGameOver, setIsGameOver] = useState(false)
   const [animationStage, setAnimationStage] = useState('idle')
   const animationTimeoutRef = useRef(null)
+  const hasWon = score > 0 && score === (level === 'easy' ? 5 : level === 'medium' ? 10 : 15)
 
   const { cards, loading, error, reshuffle, refetchCards } = usePokemonCards(level)
 
@@ -148,7 +149,7 @@ function App() {
       {isGameOver && (
         <section className="game-over">
           <button className="reset-btn" onClick={resetGame}>
-            Try Again
+            {hasWon ? 'Play Again!' : 'Try Again'}
           </button>
         </section>
       )}
